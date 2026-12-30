@@ -1,0 +1,87 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.2rem 1rem 1.4rem;
+  text-align: center;
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra), inset 0 1px 0 var(--vidro-brilho);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.imagem {
+  width: 100%;
+  max-width: 170px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(20, 24, 43, 0.25));
+}
+
+.card p {
+  margin: 0;
+}
+
+.card .nome {
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+}
+
+.card .tipo {
+  padding: 0.3rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  color: var(--texto-suave);
+  background: var(--vidro-forte);
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--raio-pilula);
+}
+
+/* Só em aparelhos com mouse */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-hover), inset 0 1px 0 var(--vidro-brilho);
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    border-radius: 24px;
+    padding: 1rem 0.75rem 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card .nome {
+    font-size: 1rem;
+  }
+
+  .card .tipo {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.7rem;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card {
+    background: var(--vidro-reserva);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
